@@ -4,88 +4,94 @@ A single-file WebGL animation of a lily plant, rendered entirely using thousands
 
 Built with native HTML, CSS, JavaScript, and WebGL, without external libraries or a build process.
 
-## Preview
+> Original work by [Kenzamn](https://github.com/Kenzamn/lily) (@art.diaryy._ on Instagram). This fork by [k3lick](https://github.com/k3lick) adds cross-platform launchers so it opens anywhere.
 
-The following image illustrates the visual output of the project.
+## Preview
 
 ![lilies-Lines preview](preview.png)
 
-## What's in the Scene
+## Open it anywhere
 
-- **Three fully bloomed lilies:** Each featuring six curved petals arranged in two layers, with pink and crimson gradients, pale edges, and detailed markings.
-- **One wilted lily:** Featuring drooping petals and faded yellow-pink tones.
-- **One flower bud:** A ribbed, closed bud with green and yellow color transitions.
-- **Leaves:** Green leaves procedurally generated from individual points.
-- **Branching stems:** Connecting the flowers, bud, and leaves into a single plant structure.
-- **Connecting lines:** Subtle lines between nearby surface points, adding depth and structure to the composition.
-- **Organic animation:** Slow breathing-like movement, surface ripples, and a fine grain shimmer.
+Live version (works on every platform, just open the link):
+https://k3lick.github.io/lily/
 
-## Technologies Used
-
-- **HTML5** — Canvas and document structure.
-- **CSS3** — Full-screen presentation.
-- **JavaScript** — Procedural geometry generation and animation logic.
-- **WebGL** — GPU-accelerated point and line rendering.
-
-No external libraries or frameworks are required.
-
-## Run It
-
-Simply open `index.html` in a modern browser with WebGL support.
-
-No installation, dependencies, or build step is needed.
-
-If your browser restricts certain operations when opening files directly, serve the folder locally:
+### Linux (bash)
 
 ```bash
-python3 -m http.server 8000
+git clone https://github.com/k3lick/lily.git
+cd lily
+bash run.sh
 ```
 
-Then visit:
+Then open http://localhost:8000/lily.html — or simply open `lily.html` in your browser.
 
-```text
-http://localhost:8000
+### macOS
+
+```bash
+git clone https://github.com/k3lick/lily.git
+cd lily
+bash run.sh
 ```
+
+Then open http://localhost:8000/lily.html in Safari or Chrome — or simply open `lily.html` in your browser.
+
+### Windows (PowerShell)
+
+```powershell
+git clone https://github.com/k3lick/lily.git
+cd lily
+powershell -ExecutionPolicy Bypass -File .\run.ps1
+```
+
+Then open http://localhost:8000/lily.html — or simply double-click `lily.html`.
+
+### Termux (Android)
+
+```bash
+pkg install -y git python
+git clone https://github.com/k3lick/lily.git
+cd lily
+bash install-termux.sh
+lily
+```
+
+That installs a `lily` command; run `lily` any time and it opens in your phone browser.
+
+### iOS (iPhone / iPad)
+
+No install needed — open the live link in Safari:
+https://k3lick.github.io/lily/
+
+Tip: tap Share → Add to Home Screen to keep it like an app. Touch-drag rotates the plant.
+
+## What's in the Scene
+
+- **Three fully bloomed lilies:** six curved petals in two layers, pink and crimson gradients, pale edges, detailed markings.
+- **One wilted lily:** drooping petals, faded yellow-pink tones.
+- **One flower bud:** ribbed, closed, green and yellow transitions.
+- **Leaves, branching stems, connecting lines,** and organic breathing/shimmer animation.
 
 ## Controls
 
-| Input          | Effect                                     |
-| -------------- | ------------------------------------------ |
-| Move the mouse | Gently rotates the whole plant             |
-| Move a finger  | Rotates the plant on touch-enabled devices |
-| `Space`        | Pause / resume the animation               |
-
-## Tweaking It
-
-All settings and scene-generation logic are contained in `index.html`.
-
-| What                       | Where                                                                      |
-| -------------------------- | -------------------------------------------------------------------------- |
-| Randomized layout          | `_s` seed at the beginning of the script                                   |
-| Flower positions and sizes | `F` array inside `buildScene()`                                            |
-| Wilted flower              | `wilt` object inside `buildScene()`                                        |
-| Bud position and size      | `bud` object inside `buildScene()`                                         |
-| Leaf positions and sizes   | `addLeaf()` calls inside `buildScene()`                                    |
-| Color palette              | `C` object                                                                 |
-| Petal shape and curvature  | `petalSurface()` and `petalOpts()`                                         |
-| Flower stamens and anthers | `addStamens()`                                                             |
-| Point density              | Point counts inside `addPetal()`, `addLeaf()`, `addBud()`, and `addStem()` |
-| Connecting lines           | Connection-generation section inside `buildScene()`                        |
-| Wobble and shimmer         | `flow()` function in the vertex shader                                     |
+| Input | Effect |
+| --- | --- |
+| Move the mouse | Gently rotates the whole plant |
+| Move a finger | Rotates the plant on touch devices |
+| `Space` | Pause / resume the animation |
 
 ## Project Structure
 
 ```text
 .
-├── index.html
+├── index.html          (entry page, opens lily.html)
+├── lily.html           (the animation, original file)
+├── run.sh              (Linux / macOS / Termux launcher)
+├── run.ps1             (Windows PowerShell launcher)
+├── install-termux.sh   (installs the `lily` command in Termux)
 ├── README.md
 └── preview.png
 ```
 
 ## Implementation
 
-The entire animation is contained in a single HTML file.
-
-JavaScript procedurally generates the geometry of the flowers, petals, leaves, buds, and stems. The generated geometry is stored as point and line data and rendered directly through WebGL.
-
-The vertex shader introduces subtle deformation, organic movement, and shimmer effects, giving the plant a continuously animated appearance.
+The entire animation is contained in `lily.html`. JavaScript procedurally generates the geometry of the flowers, petals, leaves, buds, and stems; the geometry is stored as point and line data and rendered through WebGL. The vertex shader adds subtle deformation, organic movement, and shimmer.
